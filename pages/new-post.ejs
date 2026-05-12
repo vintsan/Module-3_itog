@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="/styles.css">
+  <title><%= title %></title>
+</head>
+<body>
+  <%- include('./partials/header') %>
+  <main>
+    <div class="editor-container">
+      <h2>Новая статья</h2>
+      <% if (error) { %>
+        <p class="error-message"><%= error %></p>
+      <% } %>
+      <form method="POST" action="/post" class="editor-form">
+        <label>Адрес картинки</label>
+        <input type="text" name="image_url" placeholder="https://...">
+
+        <label>Заголовок</label>
+        <input type="text" name="title" placeholder="Заголовок статьи" required>
+
+        <label>Текст</label>
+        <textarea name="content" placeholder="Текст статьи..." required></textarea>
+
+        <button type="submit" class="btn btn-primary" style="align-self:flex-start;">Сохранить</button>
+      </form>
+    </div>
+  </main>
+  <%- include('./partials/footer') %>
+  <script src="/app.js"></script>
+</body>
+</html>

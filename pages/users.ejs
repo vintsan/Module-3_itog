@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="/styles.css">
+  <title><%= title %></title>
+</head>
+<body>
+  <%- include('./partials/header') %>
+  <main>
+    <div class="users-container">
+      <h2>Пользователи</h2>
+      <div class="users-table">
+        <% users.forEach(function(u) { %>
+          <div class="user-row">
+            <div class="user-cell">
+              <strong><%= u.login %></strong>
+            </div>
+            <div class="user-cell" style="font-size:0.85rem;color:#888;">
+              <%= formatDate(u.registered_at) %>
+            </div>
+            <div class="user-cell">
+              <form method="POST" action="/users/<%= u._id %>/role" class="user-role-form">
+                <select name="roleId" class="user-role-select" onchange="this.form.submit()" <%= u._id === user.id ? 'disabled' : '' %>>
+                  <% roles.forEach(function(r) { %>
+                    <option value="<%= r._id %>" <%= String(u.role_id) === String(r._id) ? 'selected' : '' %>><%= r.name %></option>
+                  <% }) %>
+                </select>
+              </form>
+            </div>
+            <div>
+              <% if (u._id !== user.id) { %>
+                <form method="POST" action="/users/<%= u._id %>/delete" class="user-delete-form">
+                  <button type="submit" class="btn btn-danger" data-confirm="Удалить пользователя?"><i class="fa fa-trash"></i></button>
+                </form>
+              <% } %>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </main>
+  <%- include('./partials/footer') %>
+  <script src="/app.js"></script>
+</body>
+</html>

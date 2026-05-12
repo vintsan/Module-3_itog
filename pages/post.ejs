@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="/styles.css">
+  <title><%= title %></title>
+</head>
+<body>
+  <%- include('./partials/header') %>
+  <main>
+    <div class="article-container">
+      <% if (post.image_url) { %>
+        <img src="<%= post.image_url %>" alt="<%= post.title %>" class="article-image">
+      <% } %>
+
+      <h2 class="article-title"><%= post.title %></h2>
+      <div class="article-meta">
+        <i class="fa fa-calendar"></i> <%= formatDate(post.published_at) %>
+      </div>
+
+      <div class="article-content"><%= post.content %></div>
+
+      <% if (user && user.roleId === adminRoleId) { %>
+        <div class="article-actions">
+          <a href="/post/<%= post._id %>/edit" class="btn btn-primary"><i class="fa fa-pencil"></i> Редактировать статью</a>
+          <form method="POST" action="/post/<%= post._id %>/delete" style="display:inline">
+            <button type="submit" class="btn btn-danger" data-confirm="Удалить статью?"><i class="fa fa-trash"></i> Удалить статью</button>
+          </form>
+        </div>
+      <% } %>
+
+      <div class="comments-section">
+        <h3>Комментарии</h3>
+
+        <% if (comments.length === 0) { %>
+          <p>Комментариев пока нет.</p>
+        <% } else { %>
+          <% comments.forEach(function(c) { %>
+            <div class="comment">
+              <div>
+                <span class="comment-author"><%= c.authorName %></span>
+                <span class="comment-date"><%= formatDateTime(c.published_at) %></span>
+                <p class="comment-text"><%= c.content %></p>
+              </div>
+              <% if (user && (user.roleId === adminRoleId || user.roleId === moderatorRoleId)) { %>
+                <form method="POST" action="/comment/<%= c._id %>/delete" style="display:inline">
+                  <button type="submit" class="btn btn-danger" data-confirm="Удалить комментарий?"><i class="fa fa-trash"></i></button>
+                </form>
+              <% } %>
+            </div>
+          <% }) %>
+        <% } %>
+
+        <% if (user) { %>
+          <form method="POST" action="/post/<%= post._id %>/comment" class="comment-form">
+            <input type="text" name="content" class="comment-input" placeholder="Написать комментарий..." required>
+            <button type="submit" class="comment-send-btn">Отправить</button>
+          </form>
+        <% } %>
+      </div>
+    </div>
+  </main>
+  <%- include('./partials/footer') %>
+  <script src="/app.js"></script>
+</body>
+</html>

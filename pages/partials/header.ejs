@@ -1,0 +1,17 @@
+<header class="header">
+  <div class="header-inner">
+    <h1 class="header-title" onclick="window.location.href='/'">Блог о вэб-разработке</h1>
+    <nav class="header-nav">
+      <% if (!user) { %>
+        <a href="/login" class="btn btn-outline">Войти</a>
+      <% } else { %>
+        <span class="user-name"><%= user.login %></span>
+        <% if (user.roleId === adminRoleId) { %>
+          <a href="/post" class="btn btn-outline"><i class="fa fa-plus"></i> Новая статья</a>
+          <a href="/users" class="btn btn-outline"><i class="fa fa-users"></i> Пользователи</a>
+        <% } %>
+        <a href="/logout" class="btn btn-outline">Выйти</a>
+      <% } %>
+    </nav>
+  </div>
+</header>
